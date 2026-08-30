@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.coverage
+build/
+dist/
+*.pyz
+*.egg-info/
+.venv/
+.uv-cache/
