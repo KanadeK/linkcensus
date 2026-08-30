@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linkcensus"
+version = "0.1.0"
+description = "Explainable, local-first health reports for URL collections"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+authors = [{name = "KanadeK"}]
+keywords = ["bookmarks", "links", "url", "audit", "privacy", "cli"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Internet :: WWW/HTTP",
+]
+dependencies = []
+
+[project.scripts]
+linkcensus = "linkcensus.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["linkcensus*"]
