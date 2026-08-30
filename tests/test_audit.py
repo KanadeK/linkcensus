@@ -19,6 +19,10 @@ class AuditTests(unittest.TestCase):
                     self.send_header("Location", "/ok")
                     self.end_headers()
                     return
+                if self.path == "/missing":
+                    self.send_response(404)
+                    self.end_headers()
+                    return
                 self.send_response(200)
                 self.end_headers()
 
@@ -37,6 +41,28 @@ class AuditTests(unittest.TestCase):
 
         self.assertEqual(result.http_status, 200)
         self.assertEqual(result.redirects, 1)
+
+    def test_real_http_fetch_preserves_an_http_error_status(self) -> None:
+        class Handler(BaseHTTPRequestHandler):
+            def do_HEAD(self) -> None:  # noqa: N802
+                self.send_response(404)
+                self.end_headers()
+
+            def log_message(self, format: str, *args: object) -> None:
+                return
+
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            result = _fetch(f"http://127.0.0.1:{server.server_port}/missing", 2)
+        finally:
+            server.shutdown()
+            thread.join()
+            server.server_close()
+
+        self.assertEqual(result.http_status, 404)
+        self.assertEqual(result.redirects, 0)
 
     def test_audit_is_opt_in_and_returns_success_and_network_failure_details(self) -> None:
         entries = [

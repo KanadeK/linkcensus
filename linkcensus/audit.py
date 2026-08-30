@@ -51,9 +51,12 @@ def _fetch(url: str, timeout: float) -> FetchResult:
         response = opener.open(request, timeout=timeout)
     except HTTPError as error:
         if error.code not in {405, 501}:
-            raise
+            return FetchResult(error.code, error.geturl(), handler.count)
         request = Request(url, method="GET", headers={"Range": "bytes=0-0", "User-Agent": "linkcensus/0.1.0"})
-        response = opener.open(request, timeout=timeout)
+        try:
+            response = opener.open(request, timeout=timeout)
+        except HTTPError as fallback_error:
+            return FetchResult(fallback_error.code, fallback_error.geturl(), handler.count)
     with response:
         response.read(1)
         return FetchResult(response.status, response.geturl(), handler.count)
