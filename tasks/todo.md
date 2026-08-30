@@ -9,5 +9,5 @@
 - [x] README, security policy, contributing guide, changelog, license
 - [x] CI quality gate
 - [x] Reproducible zipapp and package verification
-- [ ] GitHub repository, tag, Release assets, fresh-install verification
-- [ ] Gmail notification after public release verification
+- [x] GitHub repository, tag, Release assets, fresh-install verification
+- [x] Gmail notification after public release verification

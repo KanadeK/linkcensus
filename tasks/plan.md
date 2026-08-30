@@ -51,3 +51,10 @@ Build a stdlib-only Python CLI that turns URL collections into deterministic, ex
 | Private/sensitive URLs in audit | Privacy or service impact | Audit is explicit, no credentials, bounded requests, documented warning |
 | HTML report injection | Local report XSS | Escape all user-derived text and use no inline untrusted HTML |
 | Release artifact drift | Users cannot reproduce reports | Deterministic zipapp and a clean-install check |
+
+## Completion evidence
+
+- Public repository: `https://github.com/KanadeK/linkcensus`
+- Public release: `v0.1.0` with zipapp, wheel, and `SHA256SUMS`
+- CI: run `33305409674` passed on Python 3.11 and 3.12
+- Notification: Gmail sent after public release verification
