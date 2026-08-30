@@ -1,0 +1,5 @@
+https://example.com/docs?utm_source=news&id=42
+https://EXAMPLE.com/docs?id=42
+https://www.python.org/
+file:///not-supported
+https://httpbin.org/status/404

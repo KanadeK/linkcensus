@@ -1,0 +1,14 @@
+{
+  "roots": {
+    "bookmark_bar": {
+      "type": "folder",
+      "name": "Bookmarks bar",
+      "children": [
+        {"type": "url", "name": "Example home", "url": "https://example.com/"},
+        {"type": "folder", "name": "Projects", "children": [
+          {"type": "url", "name": "Python", "url": "https://www.python.org/"}
+        ]}
+      ]
+    }
+  }
+}
